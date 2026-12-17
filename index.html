@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="medieval">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Кости и Хроники — виртуальный стол D&D 5e</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=Cormorant+Unicase:wght@600;700&family=Exo+2:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Lora:wght@400;600;700&family=Rajdhani:wght@600;700&family=Spectral:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <script>
+    // тема до первой отрисовки — без мигания
+    try {
+      var t = localStorage.getItem('vtt_theme');
+      if (t === 'gothic') t = 'horror';
+      if (t === 'medieval' || t === 'cyberpunk' || t === 'horror') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  </script>
+</head>
+<body class="themed-body min-h-screen flex flex-col overflow-x-hidden">
+  <div id="root" class="flex-1 flex flex-col"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

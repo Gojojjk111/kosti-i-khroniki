@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- тема и компоненты Stitch (без изменений) ---------- */
+
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+
+    :root, [data-theme="medieval"] {
+      --t-bg: #241912;
+      --t-header: #241912;
+      --t-surface: #F4ECD8;
+      --t-surface-2: #E8DEC4;
+      --t-text: #1E1815;
+      --t-text-inv: #F4ECD8;
+      --t-muted: #5A4C42;
+      --t-accent: #8B2626;
+      --t-accent-text: #F4ECD8;
+      --t-accent-2: #B08D57;
+      --t-border: #B08D57;
+      --t-border-subtle: #C7B89E;
+      --t-shadow: 0 14px 32px rgba(12, 8, 5, 0.55);
+      --t-font-head: "Cormorant Garamond", serif;
+      --t-font-body: "Lora", serif;
+      --t-font-mono: "JetBrains Mono", monospace;
+      --t-radius: 4px;
+      --t-clip: none;
+      --t-backdrop: none;
+      --t-crit-ok: #2E5E38;
+      --t-crit-fail: #8B1E1E;
+      --t-grid-line: rgba(244, 236, 216, 0.16);
+    }
+
+    [data-theme="cyberpunk"] {
+      --t-bg: #0B0D12;
+      --t-header: rgba(14, 18, 26, 0.92);
+      --t-surface: rgba(20, 24, 33, 0.88);
+      --t-surface-2: rgba(28, 34, 46, 0.92);
+      --t-text: #E8EEF5;
+      --t-text-inv: #E8EEF5;
+      --t-muted: #8A96A8;
+      --t-accent: #00F0FF;
+      --t-accent-text: #0B0D12;
+      --t-accent-2: #FF9E00;
+      --t-border: rgba(0, 240, 255, 0.45);
+      --t-border-subtle: rgba(138, 150, 168, 0.25);
+      --t-shadow: 0 8px 28px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(0, 240, 255, 0.14);
+      --t-font-head: "Rajdhani", "Exo 2", sans-serif;
+      --t-font-body: "Exo 2", sans-serif;
+      --t-font-mono: "JetBrains Mono", monospace;
+      --t-radius: 0px;
+      --t-clip: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+      --t-backdrop: blur(12px);
+      --t-crit-ok: #FF9E00;
+      --t-crit-fail: #FF2A6D;
+      --t-grid-line: rgba(0, 240, 255, 0.18);
+    }
+
+    [data-theme="horror"] {
+      --t-bg: #0F0E11;
+      --t-header: #141217;
+      --t-surface: #19171C;
+      --t-surface-2: #221F26;
+      --t-text: #D6D1C9;
+      --t-text-inv: #D6D1C9;
+      --t-muted: #8E8894;
+      --t-accent: #7A1318;
+      --t-accent-text: #D6D1C9;
+      --t-accent-2: #6E8594;
+      --t-border: #3A3640;
+      --t-border-subtle: #2C2931;
+      --t-shadow: 0 16px 36px rgba(0, 0, 0, 0.75);
+      --t-font-head: "Cinzel", "Cormorant Unicase", serif;
+      --t-font-body: "Spectral", serif;
+      --t-font-mono: "JetBrains Mono", monospace;
+      --t-radius: 2px;
+      --t-clip: none;
+      --t-backdrop: none;
+      --t-crit-ok: #6E8594;
+      --t-crit-fail: #7A1318;
+      --t-grid-line: rgba(214, 209, 201, 0.12);
+    }
+
+    .themed-body, .themed-panel, .themed-header, .themed-btn-primary, .themed-pill {
+      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, clip-path 0.3s ease;
+    }
+
+    .themed-body { background-color: var(--t-bg); color: var(--t-text); font-family: var(--t-font-body); }
+    .themed-header { background-color: var(--t-header); border-bottom: 1px solid var(--t-border); backdrop-filter: var(--t-backdrop); }
+    .themed-panel {
+      background-color: var(--t-surface); color: var(--t-text);
+      border: 1px solid var(--t-border); border-radius: var(--t-radius);
+      box-shadow: var(--t-shadow); clip-path: var(--t-clip); backdrop-filter: var(--t-backdrop);
+    }
+    [data-theme="medieval"] .themed-panel {
+      background-image: radial-gradient(rgba(176, 141, 87, 0.08) 1px, transparent 0);
+      background-size: 16px 16px;
+      outline: 1px solid rgba(176, 141, 87, 0.45); outline-offset: -5px;
+    }
+    [data-theme="horror"] .vtt-vignette { box-shadow: inset 0 0 140px 40px rgba(8, 7, 10, 0.85); }
+
+    .themed-surface-2 { background-color: var(--t-surface-2); border: 1px solid var(--t-border-subtle); border-radius: var(--t-radius); }
+    .themed-font-head { font-family: var(--t-font-head); }
+    .themed-font-mono { font-family: var(--t-font-mono); }
+    .themed-muted { color: var(--t-muted); }
+    .themed-accent-text { color: var(--t-accent); }
+    .themed-accent2-text { color: var(--t-accent-2); }
+
+    .themed-btn-primary {
+      background-color: var(--t-accent); color: var(--t-accent-text);
+      border: 1px solid var(--t-accent-2); border-radius: var(--t-radius); clip-path: var(--t-clip);
+    }
+    .themed-btn-primary:hover { filter: brightness(1.12); transform: translateY(-1px); }
+
+    .themed-pill {
+      background-color: var(--t-surface-2); color: var(--t-text);
+      border: 1px solid var(--t-border-subtle); border-radius: var(--t-radius);
+    }
+    .themed-pill:hover { border-color: var(--t-accent); }
+
+    .tactical-grid {
+      background-image: linear-gradient(to right, var(--t-grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--t-grid-line) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    @keyframes dicePop {
+      0% { transform: scale(0.85) translateY(6px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .animate-dice-pop { animation: dicePop 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  
+/* ---------- дополнения поверх макета Stitch ---------- */
+html { transition: background-color 0.3s ease; }
+body.themed-body, .themed-body { transition: background-color 0.3s ease, color 0.3s ease; }
+.themed-body * { transition-property: background-color, border-color, color, box-shadow, filter, transform, opacity; transition-duration: 0.3s; transition-timing-function: ease; }
+.themed-body .no-theme-transition, .themed-body canvas, .themed-body canvas * { transition: none; }
+.themed-btn-primary, .themed-pill, .tool-btn, button, a { transition-duration: 0.12s; }
+
+.media-card:hover .media-actions, .media-card:focus-within .media-actions { opacity: 1; }
+.themed-btn-primary:disabled, .themed-pill:disabled { opacity: .45; cursor: not-allowed; transform: none; filter: none; }
+
+.themed-input {
+  background-color: var(--t-surface-2); color: var(--t-text);
+  border: 1px solid var(--t-border-subtle); border-radius: var(--t-radius);
+  padding: 6px 8px; font-family: var(--t-font-body); font-size: 14px; line-height: 20px; width: 100%;
+}
+.themed-input:focus { outline: none; border-color: var(--t-accent); box-shadow: none; }
+.themed-input::placeholder, input::placeholder, textarea::placeholder { color: var(--t-muted); opacity: .8; }
+select.themed-input { padding-right: 28px; }
+/* «встроенные» поля листа персонажа: выглядят как текст макета, редактируются по клику */
+.sheet-input {
+  background: transparent; border: none; border-radius: 2px; padding: 0; margin: 0; width: 100%;
+  color: inherit; font: inherit; letter-spacing: inherit; text-align: inherit; box-shadow: none;
+}
+.sheet-input:hover { background-color: rgba(127,127,127,.12); }
+.sheet-input:focus { outline: none; box-shadow: 0 0 0 1px var(--t-accent); background-color: rgba(127,127,127,.12); }
+input[type=number].sheet-input::-webkit-inner-spin-button, input[type=number].sheet-input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+input[type=number].sheet-input { -moz-appearance: textfield; }
+input[type=checkbox] { accent-color: var(--t-accent); border-color: var(--t-border); background-color: var(--t-surface-2); }
+input[type=checkbox]:checked { background-color: var(--t-accent); }
+input[type=range] { accent-color: var(--t-accent); }
+
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: var(--t-border); border-radius: 4px; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+/* тёмное фэнтези: лёгкая виньетка поверх всего интерфейса */
+[data-theme="horror"] body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 35;
+  box-shadow: inset 0 0 160px 30px rgba(6, 5, 8, 0.65);
+}
+/* киберпанк: тонкая «сканирующая» сетка на фоне */
+[data-theme="cyberpunk"] body.themed-body {
+  background-image: linear-gradient(rgba(0,240,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(0,240,255,.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.token-crit-ok { color: var(--t-crit-ok); }
+.token-crit-fail { color: var(--t-crit-fail); }
+@keyframes toastIn { from { transform: translate(-50%, -8px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
+.animate-toast { animation: toastIn 0.25s cubic-bezier(0.2, 0, 0, 1) forwards; }
+@keyframes drawerIn { from { transform: translateX(24px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+.animate-drawer { animation: drawerIn 0.28s cubic-bezier(0.2, 0, 0, 1) forwards; }
